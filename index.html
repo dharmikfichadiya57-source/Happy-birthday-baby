@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffebcd;
+            text-align: center;
+            padding: 50px;
+            position: relative;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 4em;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+        .heart {
+            color: #ff69b4;
+            font-size: 3em;
+        }
+        .confetti {
+            width: 10px;
+            height: 10px;
+            background-color: #ff69b4;
+            position: absolute;
+            opacity: 0.9;
+            animation: fall 5s infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday, My Love!</h1>
+    <div class="heart">❤️</div>
+    <p>May your day be filled with joy, laughter, and love!</p>
+    <p id="personalMessage"></p>
+
+    <script>
+        // Randomly generate confetti
+        const confettiCount = 100;
+        const body = document.body;
+
+        for (let i = 0; i < confettiCount; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            body.appendChild(confetti);
+        }
+
+        // Personalized birthday message 
+        const messages = [
+            'You are the light of my life!',
+            'Every moment with you is a treasure!',
+            'I hope all your wishes come true!'
+        ];
+        document.getElementById('personalMessage').innerText = messages[Math.floor(Math.random() * messages.length)];
+    </script>
+</body>
+</html>
